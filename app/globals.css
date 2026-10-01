@@ -1,0 +1,71 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  --dos-blue: #2563eb;
+  --dos-blue-dark: #1d4ed8;
+  --dos-canvas: #f1f5f9;
+  --dos-ink: #1e293b;
+  --dos-border: #dbe3ec;
+}
+
+body {
+  @apply antialiased;
+  background: var(--dos-canvas);
+  color: var(--dos-ink);
+}
+
+/* ---------- App chrome ---------- */
+.dos-card {
+  @apply rounded-lg border bg-white shadow-sm;
+  border-color: var(--dos-border);
+}
+
+.dos-label {
+  @apply mb-1 block text-sm font-medium text-slate-700;
+}
+
+.dos-input {
+  @apply block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500;
+}
+
+.dos-btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-60;
+}
+
+.dos-btn-primary {
+  @apply text-white;
+  background: var(--dos-blue);
+}
+
+.dos-btn-primary:hover {
+  background: var(--dos-blue-dark);
+}
+
+.dos-btn-secondary {
+  @apply border border-slate-300 bg-white text-slate-700 hover:bg-slate-50;
+}
+
+.dos-btn-danger {
+  @apply border border-rose-200 bg-white text-rose-600 hover:bg-rose-50;
+}
+
+.dos-error {
+  @apply rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-sm text-rose-700;
+}
+
+.dos-loading {
+  @apply animate-pulse rounded-lg bg-slate-200;
+}
+
+/* ---------- Printing ---------- */
+@media print {
+  body {
+    background: white;
+  }
+  .no-print {
+    display: none !important;
+  }
+}
